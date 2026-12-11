@@ -236,6 +236,8 @@ local untiered_buildings = {
         ["steam-turbine-mk02"] = 2.8,
         ["steam-turbine-mk04"] = 2,
         ["mdh"] = 1.4,
+        ["gasturbinemk01"] = 5,
+        ["gasturbinemk03"] = 0.8,
     },
     ["solar-panel"] = {
         ["solar-panel-mk01"] = 1.3,

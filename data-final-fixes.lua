@@ -98,9 +98,9 @@ if technology_adjustments == "3" then -- if "yes (enemies disabled)" option is s
             end
         end
     end
-    if data.raw.technology["physical-projectile-damage-2"] then data.raw.technology["physical-projectile-damage-2"].unit.count = 240 end
-    if data.raw.technology["weapon-shooting-speed-2"] then data.raw.technology["weapon-shooting-speed-2"].unit.count = 240 end
-    if data.raw.technology["stronger-explosives-1"] then data.raw.technology["stronger-explosives-1"].unit.count = 240 end
+    if data.raw.technology["physical-projectile-damage-2"] and data.raw.technology["physical-projectile-damage-2"].unit.count <240 then data.raw.technology["physical-projectile-damage-2"].unit.count = 240 end
+    if data.raw.technology["weapon-shooting-speed-2"] and data.raw.technology["weapon-shooting-speed-2"].unit.count < 240 then data.raw.technology["weapon-shooting-speed-2"].unit.count = 240 end
+    if data.raw.technology["stronger-explosives-1"] and data.raw.technology["stronger-explosives-1"].unit.count < 240 then data.raw.technology["stronger-explosives-1"].unit.count = 240 end
     adjust_prerequisites("military", "py-science-pack-1", "solder-mk01")
     adjust_prerequisites("py-asphalt", "gate", "py-science-pack-1")
     adjust_prerequisites("stone-wall", "py-science-pack-1")
@@ -192,7 +192,7 @@ if technology_adjustments ~= "1" then -- if either "yes" option is selected for 
     if mods["cybersyn"] then
         if data.raw.technology["cybersyn-train-network"] then
             data.raw.technology["cybersyn-train-network"].unit.ingredients = data.raw.technology["circuit-network"].unit.ingredients
-            data.raw.technology["cybersyn-train-network"].unit.count = 250
+            if data.raw.technology["cybersyn-train-network"].unit.count < 250 then data.raw.technology["cybersyn-train-network"].unit.count = 250 end
         end
     end
     if mods["loaders-modernized"] then
@@ -290,28 +290,6 @@ if settings.startup["pysimple-storage-chests"].value and not mods["pyhardmode"] 
 end
 
 if settings.startup["pysimple-descriptions"].value ~= "1" then
-    local multi_product_recipes = {
-        "distilled-raw-coal", "coal-gas", "coal-gas-from-coke", "coal-gas-from-wood", "soil-washing", "ash-separation", "soot-separation", "grade-1-iron-crush", "lime", "tar-distilation",
-        "pitch-refining", "tar-refining", "tar-refining-tops", "light-oil-aromatics", "tar-quenching", "tailings-dust", "acetylene", "syngas", "scrude-refining", "hydrogen", "chlorine",
-        "grade-2-copper", "grade-1-copper-crush", "uncaged-vrauks", "full-render-vrauks", "crushed-coal", "coke-coal", "borax-washing", "crushing-quartz", "grade-1-zinc", "grade-2-zinc",
-        "grade-1-tin", "grade-2-crush-tin", "grade-1-ti", "grade-2-ti-crush", "grade-3-ti", "ti-rejects-recrush", "grade-1-nickel", "sb-grade-01", "sb-grade-02", "sb-grade-03", "nexelit-ore-1",
-        "clean-nexelit", "powdered-aluminium", "grade-1-chromite", "soil-separation-2", "coarse-classification", "sand-classification", "tailings-classification", "polybutadiene", "uncaged-auog",
-        "urea-decomposition", "melamine", "fiberboard", "black-liquor", "starch", "he-01", "tar-to-carbolic", "anthracene-gasoline-cracking", "muddy-sludge-void-electrolyzer",
-        "boric-acid-hcl", "cobalt-extract", "fish-emulsion", "acidgas-2", "coal-slurry-fuel", "coalbed-gas-to-acidgas", "crude-from-manure", "eg-si", "petgas-methanol",
-        "syngas-distilation", "tall-oil-separation", "dedicated-oleochemicals", "grade-1-u", "he-02", "natural-gas-refining", "oleochemicals", "phosphoric-acid", "pressured-hydrogen",
-        "purest-nitrogen-gas", "aromatics-from-naphthalene", "hot-syngas-cooldown", "light-oil_from_syngas", "liquid-nitrogen", "natural-gas-to-syngas", "oleo-gasification", "p2s5", "p2s5-2",
-        "psc", "quench-ovengas", "syngas2", "coarse-coal", "formamide", "grade-2-iron", "low-distillate-to-heavy-oil", "middle-processed-lard", "nisi", "molten-steel", "rare-earth-beneficiation",
-        "ree-float", "refsyngas-from-meth-canister", "silicon-wafer", "trichlorosilane", "condensed-distillate-separation", "copper-rejects-recrush", "grade-2-lead", "grade-3-chromite",
-        "grade-3-copper", "grade-3-nickel", "grade-3-tin", "niobium-concentrate", "petgas-from-refsyngas", "pure-trichlorosilane", "raw-gas", "ree-slurry", "sodium-bisulfate", "vpulp3",
-        "ammonium-chloride", "classify-low-grade", "grade-4-chromite", "grade-4-copper", "quenching-dirty-syngas", "ree-solution", "sodium-sulfate", "wash-grade-3-tin", "bio-oil-1",
-        "bio-oil-2", "pyrite-burn", "ree-concentrate1", "ree-concentrate2", "ree-concentrate3", "scrubbing-purified-syngas", "sodium-carbonate-1", "crush-oil-sand", "powdered-ti",
-        "reheat-coke-gas", "vinyl-acetate", "fluorine-gas", "molybdenum-oxide", "oil-refining", "sb-dust", "ti-enriched-dust", "outlet-gas-02", "unslimed-iron", "unslimed-iron-2",
-        "wash-coper-low-dust", "residual-mixture-distillation", "used-comb-oil-recycling", "bitumen-refining", "sb-pulp-02", "classify-iron-ore-dust", "plutonium-fuel-reprocessing",
-        "high-distillate-condensing", "hot-residual-mixture-to-coke", "quench-redcoke", "plutonium-oxidation", "plutonium-seperation", "purified-ti-pulp", "fluidize-coke", "redhot-coke",
-        "tar-talloil", "concentrated-ti", "bitumen-froth", "bitumen", "split-yellowcake", "empty-methanol-gas-canister", "calcinate-separation", "richdust-separation", "tailings-separation",
-        "mixed-ores", "py-sodium-hydroxide", "crusher-ree", "grade-2-crush", "grade-2-lead-crusher", "grade-2-u-crush", "powdered-phosphate-rock", "crushing-molybdenite", "milling-molybdenite",
-        "niobium-dust", "powdered-quartz", "grade-1-u-recrush", "grade-2-chromite-beneficiation", "grade-2-nickel-recrush", "milling-ree", "niobium-powder",
-    }
     local locale_entries = {
         ["name"] = {
             ["recipe"] = {
@@ -328,14 +306,15 @@ if settings.startup["pysimple-descriptions"].value ~= "1" then
             ["furnace"] = { "py-gas-vent", "py-sinkhole", "py-burner" },
             ["boiler"] = { "oil-boiler-mk01" },
             ["solar-panel"] = { "multiblade-turbine-mk01", "multiblade-turbine-mk01-blank" },
-            ["assembling-machine"] = { "dino-dig-site", "py-biomass-powerplant-mk01", "py-biomass-powerplant-mk02", "py-biomass-powerplant-mk03", "py-biomass-powerplant-mk04", "oil-boiler-mk01" },
+            ["assembling-machine"] = { "dino-dig-site", "py-biomass-powerplant-mk01", "py-biomass-powerplant-mk02", "py-biomass-powerplant-mk03", "py-biomass-powerplant-mk04", "oil-boiler-mk01", "py-gas-vent", "py-sinkhole" },
             ["fuel-category"] = { "biomass", "chemical" },
+            ["reactor"] = { "py-burner" },
         },
         ["description"] = {
             ["recipe"] = { "nexelit-battery-recharge", "quantum-battery-recharge", "anthracene-gasoline-hydrogenation", "syngas2", "coarse-coal-to-coal" }, -- none of these have descriptions originally (not even "affected by productivity") so nothing will be overwritten
             ["technology"] = {
                 "mining-with-fluid", "steel-processing", "ash-separation", "moss-mk01", "seaweed-mk01", "wood-processing", "fluid-handling", "solder-mk01", "alloys-mk01", "py-storage-tanks", "plastics",
-                "zoology", "boron", "nexelit-mk01", "antimony-mk01", "nickel-mk01", "chromium-mk01",
+                "land-animals-mk01", "water-animals-mk01", "zoology", "boron", "nexelit-mk01", "antimony-mk01", "nickel-mk01", "chromium-mk01",
             },
             ["mining-drill"] = { "burner-mining-drill", "fluid-drill-mk01", "borax-mine" },
             ["storage-tank"] = { "tailings-pond" },
@@ -346,30 +325,75 @@ if settings.startup["pysimple-descriptions"].value ~= "1" then
     }
     local supertypes = {
         ["technology"] = "technology", ["recipe"] = "recipe", ["item"] = "item", ["fluid"] = "item", ["capsule"] = "item", ["tool"] = "item", ["fuel-category"] = "fuel", ["generator-equipment"] = "equipment", ["solar-panel"] = "entity",
-        ["wall"] = "entity", ["mining-drill"] = "entity", ["furnace"] = "entity", ["boiler"] = "entity", ["storage-tank"] = "entity", ["electric-energy-interface"] = "entity", ["assembling-machine"] = "entity", ["radar"] = "entity", ["container"] = "entity",
+        ["wall"] = "entity", ["mining-drill"] = "entity", ["furnace"] = "entity", ["boiler"] = "entity", ["storage-tank"] = "entity", ["electric-energy-interface"] = "entity", ["assembling-machine"] = "entity", ["radar"] = "entity", ["container"] = "entity", ["reactor"] = "entity",
     }
-    if settings.startup["pysimple-descriptions"].value == "3" then
-        for _,recipe in pairs(multi_product_recipes) do
-            table.insert(locale_entries["name"]["recipe"], recipe)
-        end
-    end
-    -- adjusts names and descriptions for clarity, such as making multi-product recipes include each product so they can be searched the same way as other recipes
-    -- TODO: Programmatically rename multi-product recipes by combining already-existing locales for the individual items
-    for desc,desc_groups in pairs(locale_entries) do
+    for desc,desc_groups in pairs(locale_entries) do -- adjusts names and descriptions using the above tables
         for type,items in pairs(desc_groups) do
             for _,item in pairs(items) do
                 if data.raw[type] and data.raw[type][item] and supertypes[type] then
-                    data.raw[type][item]["localised_"..desc] = {desc.."."..supertypes[type].."-"..item}
+                    data.raw[type][item]["localised_"..desc] = {"?", {desc.."."..supertypes[type].."-"..item}, {supertypes[type].."-"..desc.."."..item}, {"entity-"..desc.."."..item}, {"technology-"..desc.."."..item}, {"equipment-"..desc.."."..item}, {"fuel-"..desc.."."..item}, {"item-"..desc.."."..item}}
                 elseif debug_errors then
                     error("invalid info: "..type..", "..item)
                 end
             end
         end
     end
-    if mods["PyBlock"] then
-        -- soot-separation is the only recipe which needs a different name as it produces nickel ore in addition to the other products
-        if data.raw.recipe["soot-separation"] then data.raw.recipe["soot-separation"].localised_name = {"name.recipe-soot-separation-pyblock"} end
+    if settings.startup["pysimple-descriptions"].value == "3" then -- adjusts multi-product recipe names to include each product so they can be searched the same way as other recipes
+        local recipe_blacklist = {["py-sodium-hydroxide"]=true, ["cool-air"]=true} -- these recipe names are just a single product name
+        local item_blacklist = {["barrel"]=true, ["cage"]=true, ["cage-antelope"]=true, ["empty-barrel-milk"]=true, ["empty-fuel-canister"]=true, ["empty-gas-canister"]=true, ["empty-proto-tholins-vessel"]=true, ["reinforced-wooden-chest"]=true, ["sack"]=true}
+        local recipe_addon = {["fluegas-filtration"]=true, ["coaldust-ash"]=true, ["cobalt-solvent"]=true, ["glycerol-hydrogen"]=true, ["wastewater-recovery"]=true, ["wastewater-filtration"]=true, ["co2-organics"]=true, ["xyhiphoe-hydrocyclone"]=true} -- these single-product recipe names don't include the product name
+        for _,recipe in pairs(data.raw.recipe) do
+            if recipe.results and #recipe.results > 1 then
+                local name_string = {""}
+                local count = 0
+                local added_results = {}
+                if {"recipe-name." .. recipe.name} ~= nil and not recipe_blacklist[recipe.name] then
+                    table.insert(name_string, {"?", {"", {"recipe-name." .. recipe.name}, " - "}, ""})
+                end
+                for _,result in pairs(recipe.results) do -- TODO: order product names ...since the displayed order doesn't seem to always match the internal order, this may require some extra code here
+                    if not item_blacklist[result.name] and not added_results[result.name] then
+                        local difference = 0
+                        for _,ingredient in pairs(recipe.ingredients) do
+                            if result.name == ingredient.name and result.type == ingredient.type then
+                                local shared_prob = 1
+                                if result.shared_probability then shared_prob = result.shared_probability.max - result.shared_probability.min end
+                                difference = ingredient.amount / ((result.amount or (result.amount_min + result.amount_max)/2) * (result.independent_probability or 1) * shared_prob)
+                            end
+                        end
+                        if difference < 1 then -- product ignored if the recipe produces less than it consumes
+                            if string.sub(tostring(result.name), -7, -1) == "-barrel" then
+                                if count > 0 then
+                                    table.insert(name_string, {"?", {"", ", ", {"fluid-name." .. string.sub(tostring(result.name), 1, -8)}, {"name.barrel-suffix"}}})
+                                else
+                                    table.insert(name_string, {"?", {"", {"fluid-name." .. string.sub(tostring(result.name), 1, -8)}, {"name.barrel-suffix"}}})
+                                end
+                            else
+                                if count > 0 then
+                                    table.insert(name_string, {"?", {"", ", ", {result.type .. "-name." .. result.name}}, {"", ", ", {"entity-name." .. result.name}}})
+                                else
+                                    table.insert(name_string, {"?", {result.type .. "-name." .. result.name}, {"entity-name." .. result.name}})
+                                end
+                            end
+                            added_results[result.name] = true
+                            count = count + 1
+                        end
+                    end
+                end
+                if #name_string > 1 and #name_string <= 20 and count > 1 then
+                    recipe["localised_name"] = name_string
+                end
+            elseif recipe.results and #recipe.results == 1 and {"recipe-name." .. recipe.name} ~= nil and recipe_addon[recipe.name] then -- adds the product name to several single-product recipes which don't include it
+                local name_string = {""}
+                table.insert(name_string, {"?", {"", {"recipe-name." .. recipe.name}, " - "}, ""})
+                table.insert(name_string, {"?", {"entity-name." .. recipe.results[1].name}, {recipe.results[1].type .. "-name." .. recipe.results[1].name}})
+                recipe["localised_name"] = name_string
+            end
+        end
     end
+    data.raw.recipe["sea-sponge-sprouts-flagellum"]["localised_name"] = {"", "(2 ×) ", {"item-name.sea-sponge-sprouts"}} -- TODO: Why don't these sea sponge recipes use the correct names by default?
+    data.raw.recipe["sea-sponge-sprouts-2-flagellum"]["localised_name"] = {"", "(4 ×) ", {"item-name.sea-sponge-sprouts"}}
+    data.raw.recipe["sea-sponge-sprouts-3-flagellum"]["localised_name"] = {"", "(6 ×) ", {"item-name.sea-sponge-sprouts"}}
+    data.raw.recipe["sea-sponge-sprouts-4-flagellum"]["localised_name"] = {"", "(8 ×) ", {"item-name.sea-sponge-sprouts"}}
     if settings.startup["pysimple-misc"].value then
         data.raw.recipe["py-science-pack-1-turd"]["localised_name"] = {"name.recipe-py-science-pack-1-turd-rebalanced"}
         data.raw.recipe["py-science-pack-2-turd"]["localised_name"] = {"name.recipe-py-science-pack-2-turd-rebalanced"}
@@ -454,6 +478,12 @@ if settings.startup["pysimple-graphics"].value then
     end
     if data.raw.recipe["myoglobin"] then
         data.raw.recipe["myoglobin"].icon = data.raw.item["myoglobin"].icon
+    end
+    if data.raw.recipe["molybdenum-concentrate"] then
+        data.raw.recipe["molybdenum-concentrate"].icon = data.raw.item["molybdenum-concentrate"].icon
+    end
+    if data.raw.recipe["arqad-maggots-1"] then
+        data.raw.recipe["arqad-maggots-1"].icons = nil
     end
     local layers = {
         ["py-steel"] = 7,
@@ -629,7 +659,6 @@ if settings.startup["pysimple-graphics"].value then
             "advanced-foundry-mk01", "advanced-foundry-mk02", "advanced-foundry-mk03", "advanced-foundry-mk04",
             "solid-separator", "solid-separator-mk02", "solid-separator-mk03", "solid-separator-mk04", "solid-separator-mk00",
             "centrifuge-mk01", "centrifuge-mk02", "centrifuge-mk03", "centrifuge-mk04",
-            "distilator", "distilator-mk02", "distilator-mk03", "distilator-mk04", "ddc-mk00",
             "trits-reef-mk01", "trits-reef-mk02", "trits-reef-mk03", "trits-reef-mk04",
         },
         ["generator"] = {"steam-turbine-mk02", "steam-turbine-mk04"},
@@ -646,7 +675,6 @@ if settings.startup["pysimple-graphics"].value then
             "tree-grassland-a", "tree-grassland-b", "tree-grassland-c", "tree-grassland-d", "tree-grassland-e", "tree-grassland-f", "tree-grassland-g", "tree-grassland-h", "tree-grassland-h2", "tree-grassland-h3", "tree-grassland-i", "tree-grassland-j", "tree-grassland-k", "tree-grassland-l", "tree-grassland-m", "tree-grassland-n", "tree-grassland-o", "tree-grassland-p", "tree-grassland-q",
             "tree-palm-a", "tree-palm-b", "tree-snow-a", "tree-volcanic-a", "tree-wetland-a", "tree-wetland-b", "tree-wetland-c", "tree-wetland-d", "tree-wetland-e", "tree-wetland-f", "tree-wetland-g", "tree-wetland-h", "tree-wetland-i", "tree-wetland-j", "tree-wetland-k", "tree-wetland-l", "tree-wetland-m", "tree-wetland-n", "tree-wetland-o",
         },
-        ["unit"] = {"caravan", "caravan-turd", "fluidavan", "fluidavan-turd", "nukavan", "nukavan-turd", "flyavan", "flyavan-turd", "fluidflyavan", "fluidflyavan-turd", "digosaurus", "digosaurus-turd", "thikat", "thikat-turd", "work-o-dile", "work-o-dile-turd", "ocula", "gobachov", "huzu", "chorkok"},
         ["construction-robot"] = {"py-construction-robot-mk01", "py-construction-robot-mk02", "py-construction-robot-mk03", "py-construction-robot-mk04"},
         ["logistic-robot"] = {"py-logistic-robot-mk01", "py-logistic-robot-mk02", "py-logistic-robot-mk03", "py-logistic-robot-mk04"},
     }
@@ -657,6 +685,115 @@ if settings.startup["pysimple-graphics"].value then
             end
         end
     end
+    if mods["PyBlock"] and data.raw["assembling-machine"]["ddc-mk00"] and data.raw["assembling-machine"]["ddc-mk00"].graphics_set.working_visualisations[1].animation.width == 20 then
+        data.raw["assembling-machine"]["ddc-mk00"].graphics_set.working_visualisations[1].animation = {
+            filename = "__base__/graphics/entity/stone-furnace/stone-furnace-fire.png",
+            priority = "extra-high",
+            line_length = 8,
+            width = 41,
+            height = 100,
+            frame_count = 48,
+            axially_symmetrical = false,
+            direction_count = 1,
+            shift = util.by_pixel(-0.75, 21.5),
+            scale = 0.5
+          }
+    end
+
+    -- updates production/consumption graphs to be more accurate for recipes which have matching ingredients and products
+    local function adjust_recipe_stats(stat_changes)
+        for name,infos in pairs(stat_changes) do
+            local recipe = data.raw.recipe[name]
+            if recipe then
+                for _,info in pairs(infos) do
+                    if info.ing then
+                        for i,ingredient in pairs(recipe.ingredients) do
+                            if ingredient.name == info.ing then
+                                ingredient.ignored_by_stats = info.amount
+                            end
+                        end
+                    elseif info.res then
+                        for i,result in pairs(recipe.results) do
+                            if result.name == info.res then
+                                result.ignored_by_stats = info.amount
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    local stat_changes = { -- TODO: Should these changes be handled programmatically instead?
+        ["limestone-void"] = {{ing="soil", amount=2}, {ing="limestone", amount=2}},
+        ["cool-steam-250-to-150"] = {{ing="steam", amount=200}, {res="steam", amount=200}},
+        ["cool-steam-500-to-250"] = {{ing="steam", amount=200}, {res="steam", amount=200}},
+        ["cool-steam-1000-to-500"] = {{ing="steam", amount=200}, {res="steam", amount=200}},
+        ["cool-steam-2000-to-1000"] = {{ing="steam", amount=200}, {res="steam", amount=200}},
+        ["cool-pressured-steam-2000-to-1000"] = {{ing="pressured-steam", amount=200}, {res="pressured-steam", amount=200}},
+        ["cool-pressured-steam-3000-to-2000"] = {{ing="pressured-steam", amount=200}, {res="pressured-steam", amount=200}},
+        ["cool-pressured-steam-4000-to-3000"] = {{ing="pressured-steam", amount=200}, {res="pressured-steam", amount=200}},
+        ["cool-pressured-steam-5000-to-4000"] = {{ing="pressured-steam", amount=200}, {res="pressured-steam", amount=200}},
+        ["purex-antimony-void"] = {{ing="plastic-bar", amount=2}},
+        ["sulfur-void-water"] = {{ing="water", amount=10}},
+        ["sodium-carbonate-from-solution"] = {{ing="ammonia", amount=95}, {res="ammonia", amount=95}},
+        ["fine-powdered-biomass"] = {{ing="powdered-biomass", amount=1}, {res="powdered-biomass", amount=1}},
+        ["fine-powdered-biomass-irragration"] = {{ing="powdered-biomass", amount=1}, {res="powdered-biomass", amount=1}},
+        ["nisi"] = {{ing="cobalt-extract", amount=1}, {res="cobalt-extract", amount=1}},
+        ["cheap-retrovirus"] = {{ing="retrovirus", amount=1}},
+        ["formamide"] = {{ing="methanol", amount=100}},
+        ["petroleum-gas2"] = {{ing="bacteria-2", amount=50}},
+        ["guano-manure"] = {{ing="manure", amount=8}},
+        ["naphtha-arqad"] = {{ing="arqad-maggot", amount=10}},
+        ["moondrop-seeds"] = {{ing="moondrop", amount=2}},
+        ["moss-mk02r"] = {{ing="moss-mk02", amount=2}},
+        ["moss-mk03r"] = {{ing="moss-mk03", amount=2}},
+        ["moss-mk04r"] = {{ing="moss-mk04", amount=2}},
+        ["Moss-3-without-sludge"] = {{ing="coarse", amount=5}, {res="coarse", amount=5}},
+        ["Moss-4-without-sludge"] = {{ing="coarse", amount=15}, {res="coarse", amount=15}},
+        ["Moss-5-without-sludge"] = {{ing="coarse", amount=15}, {res="coarse", amount=15}},
+        ["ralesia-mk02-breeder"] = {{ing="ralesia-seeds-mk02", amount=1}, {res="ralesia-seeds-mk02", amount=1}},
+        ["ralesia-mk03-breeder"] = {{ing="ralesia-seeds-mk03", amount=1}, {res="ralesia-seeds-mk03", amount=1}},
+        ["ralesia-mk04-breeder"] = {{ing="ralesia-seeds-mk04", amount=1}, {res="ralesia-seeds-mk04", amount=1}},
+        ["kicalk-1-saline"] = {{ing="kicalk-seeds", amount=4}, {res="kicalk-seeds", amount=4}},
+        ["kicalk-2-saline"] = {{ing="kicalk-seeds", amount=8}, {res="kicalk-seeds", amount=8}},
+        ["kicalk-3-saline"] = {{ing="kicalk-seeds", amount=12}, {res="kicalk-seeds", amount=12}},
+        ["kicalk-4-saline"] = {{ing="kicalk-seeds", amount=15}, {res="kicalk-seeds", amount=15}},
+        ["kicalk-5-saline"] = {{ing="kicalk-seeds", amount=15}, {res="kicalk-seeds", amount=15}},
+        ["bioreserve-super-5"] = {{ing="native-flora", amount=400}, {res="native-flora", amount=400}},
+        ["bioreserve-super-6"] = {{ing="native-flora", amount=400}, {res="native-flora", amount=400}},
+        ["fish-mk02"] = {{ing="fish", amount=5}, {res="fish", amount=5}},
+        ["breed-fish-2-agressive-selection"] = {{ing="fish-food-01", amount=1}, {res="fish-food-01", amount=1}},
+        ["breed-fish-3-agressive-selection"] = {{ing="fish-food-01", amount=1}, {res="fish-food-01", amount=1}},
+        ["breed-fish-4-agressive-selection"] = {{ing="fish-food-01", amount=1}, {res="fish-food-01", amount=1}},
+        ["mukmoux-manure-1-mukmoux-turd"] = {{ing="mukmoux-food-01", amount=1}, {res="mukmoux-food-01", amount=1}, {ing="bedding", amount=1}, {res="bedding", amount=1}},
+        ["mukmoux-manure-2-mukmoux-turd"] = {{ing="mukmoux-food-01", amount=1}, {res="mukmoux-food-01", amount=1}, {ing="bedding", amount=1}, {res="bedding", amount=1}},
+        ["mukmoux-manure-3-mukmoux-turd"] = {{ing="mukmoux-food-02", amount=1}, {res="mukmoux-food-02", amount=1}, {ing="bedding", amount=1}, {res="bedding", amount=1}},
+        ["mukmoux-manure-4-mukmoux-turd"] = {{ing="mukmoux-food-02", amount=1}, {res="mukmoux-food-02", amount=1}, {ing="bedding", amount=1}, {res="bedding", amount=1}},
+        ["phagnot-mk02-breeder"] = {{ing="phagnot-mk02", amount=1}, {res="phagnot-mk02", amount=1}},
+        ["phagnot-mk03-breeder"] = {{ing="phagnot-mk03", amount=1}, {res="phagnot-mk03", amount=1}},
+        ["phagnot-mk04-breeder"] = {{ing="phagnot-mk04", amount=1}, {res="phagnot-mk04", amount=1}},
+        ["zipir-a-1-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["zipir-a-2-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["zipir-a-3-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["zipir-a-4-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["zipir-a-5-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["zipir-a-6-suicide"] = {{ing="zipir-eggs", amount=2}, {res="zipir-eggs", amount=2}},
+        ["numal-raising-6"] = {{ing="numal-egg", amount=20}, {res="numal-egg", amount=20}},
+        ["numal-raising-6-deuterium"] = {{ing="numal-egg", amount=20}, {res="numal-egg", amount=20}},
+        ["earth-generic-sample-duplication"] = {{ing="earth-generic-sample", amount=1}},
+        ["vrauks-earth-sample-turd"] = {{ing="earth-generic-sample", amount=1}, {res="earth-generic-sample", amount=1}},
+        ["auog-earth-sample-turd"] = {{ing="earth-generic-sample", amount=1}, {res="earth-generic-sample", amount=1}},
+        ["numal-earth-sample-turd"] = {{ing="earth-generic-sample", amount=1}, {res="earth-generic-sample", amount=1}},
+        ["korlex-earth-sample-turd"] = {{ing="earth-cow-sample", amount=2}, {res="earth-cow-sample", amount=2}},
+        ["zungror-earth-sample-turd"] = {{ing="earth-spider-sample", amount=1}, {res="earth-spider-sample", amount=1}, {ing="strorix-unknown-sample", amount=1}, {res="strorix-unknown-sample", amount=1}},
+        ["xeno-earth-sample-turd"] = {{ing="strorix-unknown-sample", amount=1}, {res="strorix-unknown-sample", amount=1}},
+        ["gobachov-earth-sample-turd"] = {{ing="earth-generic-sample", amount=1}, {res="earth-generic-sample", amount=1}},
+        ["huzu-earth-sample-turd"] = {{ing="earth-generic-sample", amount=1}, {res="earth-generic-sample", amount=1}},
+        ["thikat-earth-sample-turd"] = {{ing="earth-bear-sample", amount=1}, {res="earth-bear-sample", amount=1}},
+        ["phadaisus-earth-sample-turd"] = {{ing="earth-tiger-sample", amount=3}, {res="earth-tiger-sample", amount=3}},
+        ["auog-paddock-mk01-with-dirt"] = {{ing="soil", amount=13}, {res="soil", amount=13}, {ing="stone", amount=5}, {res="stone", amount=5}},
+    }
+    adjust_recipe_stats(stat_changes)
 end
 
 if feature_flags["spoiling"] and settings.startup["py-enable-decay"].value and settings.startup["pysimple-decay"].value then -- "rebalance decay times"
@@ -671,8 +808,8 @@ if settings.startup["pysimple-brains"].value then -- "rebalance brains"
         ["brain-cartridge-02"] = {{ing="brain", mult=2/3}, {ing="navens", mult=5}, {ing="glass", mult=5}},
         ["brain-cartridge-03"] = {{ing="eva", mult=2}, {ing="molybdenum-plate", mult=2}},
         ["brain-cartridge-04"] = {{ing="brain", mult=4/3}},
-        ["bio-scafold"] = {{ing="chitin", mult=3/20}, {ing="bonemeal", mult=2.4}},
-        ["bio-scafold-with-lamp"] = {{ing="chitin", mult=3/20}, {ing="bonemeal", mult=2.4}},
+        ["bio-scafold"] = {{ing="chitin", mult=3/20}, {ing="bonemeal", mult=12/5}},
+        ["bio-scafold-with-lamp"] = {{ing="chitin", mult=3/20}, {ing="bonemeal", mult=12/5}},
     }
     for name,infos in pairs(recipe_changes) do
         local recipe = data.raw.recipe[name]
@@ -688,12 +825,7 @@ if settings.startup["pysimple-brains"].value then -- "rebalance brains"
     end
 end
 
--- the "other balance changes" setting has adjustments in data-updates.lua
-
-if data.raw["pipe"]["pipe"] and data.raw["pipe"]["niobium-pipe"] then data.raw["pipe"]["pipe"].next_upgrade = "niobium-pipe" end
-if data.raw["pipe-to-ground"]["pipe-to-ground"] and data.raw["pipe-to-ground"]["niobium-pipe-to-ground"] then data.raw["pipe-to-ground"]["pipe-to-ground"].next_upgrade = "niobium-pipe-to-ground" end
-if data.raw["pipe"]["niobium-pipe"] and data.raw["pipe"]["ht-pipes"] then data.raw["pipe"]["niobium-pipe"].next_upgrade = "ht-pipes" end
-if data.raw["pipe-to-ground"]["niobium-pipe-to-ground"] and data.raw["pipe-to-ground"]["ht-pipes-to-ground"] then data.raw["pipe-to-ground"]["niobium-pipe-to-ground"].next_upgrade = "ht-pipes-to-ground" end
+-- the "rebalance power generation", "rebalance biomass", "rebalance TURDs", and "other balance changes" settings have adjustments in data-updates.lua
 
 if data.raw["map-gen-presets"]["default"]["py-recommended"] then -- adds new map generation presets
     data.raw["map-gen-presets"]["default"]["py-streamlined"] = table.deepcopy(data.raw["map-gen-presets"]["default"]["py-recommended"])
@@ -788,26 +920,21 @@ if data.raw["boiler"]["oil-boiler-mk01-legacy"] and not data.raw["boiler"]["oil-
     data.raw["boiler"]["oil-boiler-mk01-legacy"].draw_circuit_wires = true
     data.raw["boiler"]["oil-boiler-mk01-legacy"].circuit_wire_max_distance = 14
 end
-if not data.raw.unit["aerial-blimp-mk01"].has_belt_immunity then data.raw.unit["aerial-blimp-mk01"].has_belt_immunity = true end
-if not data.raw.unit["aerial-blimp-mk02"].has_belt_immunity then data.raw.unit["aerial-blimp-mk02"].has_belt_immunity = true end
-if not data.raw.unit["aerial-blimp-mk03"].has_belt_immunity then data.raw.unit["aerial-blimp-mk03"].has_belt_immunity = true end
-if not data.raw.unit["aerial-blimp-mk04"].has_belt_immunity then data.raw.unit["aerial-blimp-mk04"].has_belt_immunity = true end
 
 -- TODO: Compost TURD upgrade for sweet tooth has redundant recipes listed - the sweet syrup and a-type molasses are already unlocked via a prerequisite technology
 -- TODO: Rename fluids which are gases IRL but liquids in-game or vice versa - hydrogen chloride to hydrochloric acid, acetone, etc
 -- TODO: Remove spaces & extra leading zeros from names (e.g. MK 02 -> MK2)
--- TODO: Move gold tech deeper?
+-- TODO: Change gas/oil molten salt recipe icons to use generic gas/oil icons instead of specific versions (the fuels are tied to the machines, not the recipes)
 -- TODO: Move code to data-updates.lua where possible to improve convenience for other mods
+-- TODO: Merge locale entries for repeated translations
 
 -- Potential balance changes:
--- TODO: Rebalance biomass amounts for many items (e.g. higher tiers of the same item should not produce less biomass)
 -- TODO: Make fluid caravan volume a consistent amount (40k?) instead of 25k or 27.5k due to optional setting (make it based off the outpost volume instead of the volume of py-tank-4000)
--- TODO: Make shell -> lime recipe available earlier? or make the composting recipe better for it?
--- TODO: Make zipirs produce chitin instead of skin to allow a method of scaling chitin more than brains, allowing bioprinting to be used more heavily for vatbrains if desired?
 -- TODO: Add setting to balance ingredient amounts for some early recipes? - some recipes are weak/strong compared to alternatives (such as auog t1)
 -- TODO: Add setting to introduce hard mode recipe balance changes (notably, those which add under-utilized animals to science recipes)
 -- TODO: Split "other balance changes" so that those changes which can't be easily undone (substation area, elevated rail support range) are separated
--- TODO: Investigate other topics: fusion/nuclear energy, tholins, bhoddos fuel, dhilmos speed, simik turds, LFR, microwave receiver
+-- TODO: Increase the power production & price of MK1 solar panels (their costs are fair, but they feel weak in terms of power footprint compared to tidals) and improve other turds for data array
+-- TODO: Investigate other topics: fusion/nuclear energy, tholins, simik turds, LFR, microwave receiver, bhoddos usage in cottonguts 3
 
 require("prototypes/reorganize-item-groups")
 require("prototypes/sort-recipe-unlocks")

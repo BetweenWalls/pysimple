@@ -198,7 +198,7 @@ local tech_unlocks = {
     ["biofilm"] = {"biofilm-3", "biofilm", "dirty-acid"},
     ["desulfurization"] = {"desulfurizator-unit", "aromatics-to-lubricant", "extract-ammonia-scrude", "extract-olefin-scrude", "extract-nitrogen-scrude", "sulfur-void-water"},
     ["additives"] = {"hydrogen-chloride-2", "petroleum-sulfonates", "armac-12", "xylenol-1", "xylenol-3", "btx-to-xylenol", "xylenol-2", "", "acid-solvent", "z3-reagent", "alamac", "cresylic-acid", "aerofloat-15", "aniline-01", "aniline-02", "ammonium-chloride-2", "sodium-chlorate"},
-    ["drill-head-mk02"] = {"drill-head-4", "drill-head-5", "drill-head-7", "drill-head-6"},
+    ["drill-head-mk02"] = {"drill-head-7", "drill-head-6", "drill-head-4", "drill-head-5"},
     ["fiberglass"] = {"phosphate-glass", "glass-fiber", "hotair-glass-fiber", "fiberglass"},
     ["rubber-3"] = {"styrene", "rubber-03"},
     ["cellulose-mk03"] = {"cellulose-01", "nano-cellulose"},
@@ -265,7 +265,7 @@ local turd_unlocks = {
     ["arqad-upgrade"] = {"arqad-egg-1-cold", "arqad-egg-2-cold", "arqad-egg-3-cold", "arqad-egg-4-cold", "arqad-egg-5-cold", "wax-buffed", "wax-to-lube-buffed", "honey-comb-buffed", "cags", "arqad-hive-mk01-with-cags", "arqad-hive-mk02-with-cags", "arqad-hive-mk03-with-cags", "arqad-hive-mk04-with-cags", "ez-queen"},
     ["arthurian-upgrade"] = {"abacus", "arthurian-maturing-1-abacus", "arthurian-maturing-2-abacus", "arthurian-maturing-3-abacus", "arthurian-maturing-4-abacus", "arthurian-egg-1-hot-stones", "arthurian-egg-2-hot-stones", "arthurian-egg-3-hot-stones", "arthurian-egg-4-hot-stones", "arthurian-cannibalism"},
     ["atomizer-upgrade"] = {"venom-gland-to-dynemicin", "cognition-osteochain-to-kondo-substrate", "dimensional-gastricorg-to-inverse-opal"},
-    ["auog-upgrade"] = {"auog-food-01-sawdust", "auog-food-01-sawdust", "auog-recharge-glowing-mushroom-mk01", "auog-recharge-glowing-mushroom-mk02", "auog-recharge-glowing-mushroom-mk03", "auog-recharge-glowing-mushroom-mk04", "auog-paddock-mk01-with-dirt", "auog-paddock-mk02-with-dirt", "auog-paddock-mk03-with-dirt", "auog-paddock-mk04-with-dirt"},
+    ["auog-upgrade"] = {"auog-food-01-sawdust", "auog-food-02-sawdust", "auog-recharge-glowing-mushroom-mk01", "auog-recharge-glowing-mushroom-mk02", "auog-recharge-glowing-mushroom-mk03", "auog-recharge-glowing-mushroom-mk04", "auog-paddock-mk01-with-dirt", "auog-paddock-mk02-with-dirt", "auog-paddock-mk03-with-dirt", "auog-paddock-mk04-with-dirt"},
     ["bhoddos-upgrade"] = {"bhoddos-1-meltdown", "bhoddos-2-meltdown", "bhoddos-3-meltdown", "bhoddos-4-meltdown", "bhoddos-1-exoenzymes", "bhoddos-2-exoenzymes", "bhoddos-3-exoenzymes", "bhoddos-4-exoenzymes", "bhoddos-spore-upgraded", "sporopollenin-gills", "biomass-sporopollenin-nerfed"},
     ["biofactory-upgrade"] = {"naphtha-arqad", "carbon-black-phytoplankton", "nanofibrils-xyhiphoe", "filtration-media-2-nanofibril-turd"},
     ["bioprinting-upgrade"] = {"bio-scafold-with-lamp", "bio-scafold-2-with-lamp", "bio-scafold-3-with-lamp", "bio-scafold-4-with-lamp", "bio-printer-mk01-yag", "bio-printer-mk02-yag", "bio-printer-mk03-yag", "bio-printer-mk04-yag", "stem-cell-recycle-1", "stem-cell-recycle-2", "stem-cell-recycle-3"},
@@ -306,16 +306,16 @@ local turd_unlocks = {
     ["schrodinger-antelope-upgrade"] = {"caged-antelope-1-5th-dimension", "caged-antelope-2-5th-dimension", "caged-antelope-3-5th-dimension", "caged-antelope-4-5th-dimension", "caged-antelope-5-5th-dimension", "caged-antelope-6-5th-dimension", "caged-antelope-7-5th-dimension", "caged-antelope-8-5th-dimension", "full-render-antelope-existential", "quantum-dots-folding-1", "quantum-dots-folding-2", "quantum-dots-folding-3", "quantum-dots-folding-4"},
     ["scrondrix-upgrade"] = {"Scrondrix-cub-1-boron", "Scrondrix-cub-2-boron", "Scrondrix-cub-3-boron", "Scrondrix-cub-4-boron", "Scrondrix-1-boron", "Scrondrix-2-boron", "Scrondrix-3-boron", "Scrondrix-4-boron", "scrondrix-mk02-boron", "scrondrix-mk03-boron", "scrondrix-mk04-boron", "Scrondrix-cub-1-vegan", "Scrondrix-cub-2-vegan", "Scrondrix-cub-3-vegan", "Scrondrix-cub-4-vegan", "Scrondrix-1-vegan", "Scrondrix-2-vegan", "Scrondrix-3-vegan", "Scrondrix-4-vegan", "scrondrix-mk02-vegan", "scrondrix-mk03-vegan", "scrondrix-mk04-vegan", "scrondrix-brain-slaughterhouse-ex", "scrondrix-experimental-treatment"},
     ["seaweed-upgrade"] = {"seaweed-crop-mk01-with-ai", "seaweed-crop-mk02-with-ai", "seaweed-crop-mk03-with-ai", "seaweed-crop-mk04-with-ai", "slacked-lime-seaweed-recycle", "slacked-lime-from-seaweed", "seaweed-1-dry", "seaweed-2-dry", "seaweed-3-dry", "seaweed-4-dry", "seaweed-5-dry", "carbon-dust"},
-    ["simik-digestion-mk01-upgrade"] = {"simik-iron", "simik-copper", "simik-quartz"},
-    ["simik-digestion-mk02-upgrade"] = {"simik-coal", "simik-tin", "simik-aluminium"},
-    ["simik-digestion-mk03-upgrade"] = {"simik-boron", "simik-chromium", "simik-molybdenum"},
-    ["simik-digestion-mk04-upgrade"] = {"simik-zinc", "simik-nickel", "simik-lead"},
-    ["simik-digestion-mk05-upgrade"] = {"simik-titanium", "simik-niobium", "simik-nexelit"},
-    ["simik-digestion-mk06-upgrade"] = {"simik-silver", "simik-gold", "simik-uranium"},
+    ["simik-digestion-mk01"] = {"simik-iron", "simik-copper", "simik-quartz"},
+    ["simik-digestion-mk02"] = {"simik-coal", "simik-tin", "simik-aluminium"},
+    ["simik-digestion-mk03"] = {"simik-boron", "simik-chromium", "simik-molybdenum"},
+    ["simik-digestion-mk04"] = {"simik-zinc", "simik-nickel", "simik-lead"},
+    ["simik-digestion-mk05"] = {"simik-titanium", "simik-niobium", "simik-nexelit"},
+    ["simik-digestion-mk06"] = {"simik-silver", "simik-gold", "simik-uranium"},
     ["slaughterhouse-upgrade"] = {
-        "full-render-dhilmoss-laser", "full-render-xenos-laser", "full-render-kor-laser", "full-render-auogs-laser", "ex-used-auog-laser", "full-render-mukmoux-laser", "full-render-scrondrixs-laser", "full-render-ulrics-laser", "full-render-phagnots-laser", "full-render-simik-laser", "full-render-cottongut-laser", "full-render-arthurian-laser", "full-render-arqads-laser", "full-render-phadais-laser", "ex-used-dingrits-laser", "full-render-dingrits-laser", "full-render-kmauts-laser", "full-render-trit-laser", "full-render-vonix-laser", "full-render-vrauks-laser", "full-render-xyhiphoe-laser", "full-render-fish-laser", "full-render-num-laser", "full-render-zun-laser",
-        "full-render-dhilmoss-music", "full-render-xenos-music", "full-render-kor-music", "full-render-auogs-music", "ex-used-auog-music", "full-render-mukmoux-music", "full-render-scrondrixs-music", "full-render-ulrics-music", "full-render-phagnots-music", "full-render-simik-music", "full-render-cottongut-music", "full-render-arthurian-music", "full-render-arqads-music", "full-render-phadais-music", "ex-used-dingrits-music", "full-render-dingrits-music", "full-render-kmauts-music", "full-render-trit-music", "full-render-vonix-music", "full-render-vrauks-music", "full-render-xyhiphoe-music", "full-render-fish-music", "full-render-num-music", "full-render-zun-music",
-        "full-render-dhilmoss-lard", "full-render-xenos-lard", "full-render-kor-lard", "full-render-auogs-lard", "ex-used-auog-lard", "full-render-mukmoux-lard", "full-render-scrondrixs-lard", "full-render-ulrics-lard", "full-render-phagnots-lard", "full-render-simik-lard", "full-render-cottongut-lard", "full-render-arthurian-lard", "full-render-arqads-lard", "full-render-phadais-lard", "ex-used-dingrits-lard", "full-render-dingrits-lard", "full-render-kmauts-lard", "full-render-trit-lard", "full-render-vonix-lard", "full-render-vrauks-lard", "full-render-xyhiphoe-lard", "full-render-fish-lard", "full-render-num-lard", "full-render-zun-lard",
+        "full-render-zipir-laser", "full-render-dhilmoss-laser", "full-render-xenos-laser", "full-render-kor-laser", "full-render-auogs-laser", "ex-used-auog-laser", "full-render-mukmoux-laser", "full-render-scrondrixs-laser", "full-render-ulrics-laser", "full-render-phagnots-laser", "full-render-simik-laser", "full-render-cottongut-laser", "full-render-arthurian-laser", "full-render-arqads-laser", "full-render-phadais-laser", "ex-used-dingrits-laser", "full-render-dingrits-laser", "full-render-kmauts-laser", "full-render-trit-laser", "full-render-vonix-laser", "full-render-vrauks-laser", "full-render-xyhiphoe-laser", "full-render-fish-laser", "full-render-num-laser", "full-render-zun-laser",
+        "full-render-zipir-music", "full-render-dhilmoss-music", "full-render-xenos-music", "full-render-kor-music", "full-render-auogs-music", "ex-used-auog-music", "full-render-mukmoux-music", "full-render-scrondrixs-music", "full-render-ulrics-music", "full-render-phagnots-music", "full-render-simik-music", "full-render-cottongut-music", "full-render-arthurian-music", "full-render-arqads-music", "full-render-phadais-music", "ex-used-dingrits-music", "full-render-dingrits-music", "full-render-kmauts-music", "full-render-trit-music", "full-render-vonix-music", "full-render-vrauks-music", "full-render-xyhiphoe-music", "full-render-fish-music", "full-render-num-music", "full-render-zun-music",
+        "full-render-zipir-lard", "full-render-dhilmoss-lard", "full-render-xenos-lard", "full-render-kor-lard", "full-render-auogs-lard", "ex-used-auog-lard", "full-render-mukmoux-lard", "full-render-scrondrixs-lard", "full-render-ulrics-lard", "full-render-phagnots-lard", "full-render-simik-lard", "full-render-cottongut-lard", "full-render-arthurian-lard", "full-render-arqads-lard", "full-render-phadais-lard", "ex-used-dingrits-lard", "full-render-dingrits-lard", "full-render-kmauts-lard", "full-render-trit-lard", "full-render-vonix-lard", "full-render-vrauks-lard", "full-render-xyhiphoe-lard", "full-render-fish-lard", "full-render-num-lard", "full-render-zun-lard",
     },
     ["sponge-upgrade"] = {"sponge-pure-sand", "sponge-stone-brick", "sponge-rich-clay", "sea-sponge-sprouts-flagellum", "sea-sponge-sprouts-2-flagellum", "sea-sponge-sprouts-3-flagellum", "sea-sponge-sprouts-4-flagellum", "sea-sponge-1-no-zonga", "sea-sponge-2-no-zonga"},
     ["trits-upgrade"] = {"trits-cub-1-mgo", "trits-cub-2-mgo", "trits-cub-3-mgo", "trits-cub-4-mgo", "trits-1-dc", "trits-2-dc", "trits-3-dc", "trits-4-dc", "trits-reef-mk01-with-nexelit", "trits-reef-mk02-with-nexelit", "trits-reef-mk03-with-nexelit", "trits-reef-mk04-with-nexelit"},
@@ -330,6 +330,47 @@ local turd_unlocks = {
     ["yotoi-upgrade"] = {"yotoi-seeds-cold", "yotoi-1-free-leaves", "yotoi-2-free-leaves", "yotoi-3-free-leaves", "yotoi-4-free-leaves", "nutrient", "yotoi-aloe-orchard-mk01-with-nutrient", "yotoi-aloe-orchard-mk02-with-nutrient", "yotoi-aloe-orchard-mk03-with-nutrient", "yotoi-aloe-orchard-mk04-with-nutrient", "yotoi-2-nutrient", "yotoi-3-nutrient", "yotoi-4-nutrient", "yotoi-fruit-2-nutrient", "yotoi-fruit-3-nutrient", "yotoi-fruit-4-nutrient"},
     ["zipir-upgrade"] = {"zipir-a-1-suicide", "zipir-a-2-suicide", "zipir-a-3-suicide", "zipir-a-4-suicide", "zipir-a-5-suicide", "zipir-a-6-suicide", "zipir-eggs-1-trits-gen", "zipir-eggs-2-trits-gen", "zipir-eggs-3-trits-gen", "zipir-eggs-4-trits-gen", "zipir-eggs-5-trits-gen", "zipir1-pyvoid-hatchery", "zipir-reef-mk01-with-rc", "zipir-reef-mk02-with-rc", "zipir-reef-mk03-with-rc", "zipir-reef-mk04-with-rc"},
     ["zungror-upgrade"] = {"zungror-with-yaedols-codex", "zungror-cocoon-1-rich-clay", "zungror-cocoon-2-rich-clay", "zungror-cocoon-3-rich-clay", "vsk-duplicated", "pre-fiber-1-buffed", "zungror-raising-1-with-funny-rock", "zungror-raising-2-with-funny-rock", "zungror-raising-3-with-funny-rock"},
+    ["mounts-mk01"] = {"crawdad-earth-sample-turd"}, -- these non-upgrade techs are currently only included for untiered recipe changes which get unlocked in a later science stage than the upgrade tech
+    ["mounts-mk02"] = {"dingrido-earth-sample-turd"},
+    ["spidertron"] = {"spidertron-earth-sample-turd"},
+    ["mounts-mk04"] = {"phadaisus-earth-sample-turd"},
+    ["biofluid-mk01"] = {"bioport-earth-sample-turd", "provider-tank-earth-sample-turd", "requester-tank-earth-sample-turd", "vessel-earth-sample-turd", "vessel-to-ground-earth-sample-turd", "gobachov-earth-sample-turd"},
+    ["biofluid-mk02"] = {"huzu-earth-sample-turd"},
+    ["biofluid-mk03"] = {"chorkok-earth-sample-turd"},
+    --["simik-mk01"] = {"simik-earth-sample-turd", "full-render--laser", "full-render--music", "full-render--lard"},
+    ["ulric"] = {"ulric-earth-sample-turd"},
+    ["arqad"] = {"arqad-earth-sample-turd"},
+    ["korlex"] = {"korlex-earth-sample-turd"},
+    ["mukmoux"] = {"mukmoux-earth-sample-turd"},
+    ["phagnot"] = {"phagnot-earth-sample-turd"},
+    ["arthurian"] = {"arthurian-earth-sample-turd"},
+    ["scrondrix"] = {"scrondrix-earth-sample-turd"},
+    ["dingrits"] = {"dingrits-earth-sample-turd"},
+    ["phadai"] = {"phadai-earth-sample-turd", "full-render-phadai-laser", "full-render-phadai-music", "full-render-phadai-lard"},
+    ["kmauts"] = {"full-render-kmauts-laser", "full-render-kmauts-music", "full-render-kmauts-lard"},
+    ["simik-mk01"] = {"simik-earth-sample-turd", "full-render-simik-laser", "full-render-simik-music", "full-render-simik-lard"},
+    ["vonix"] = {"vonix-earth-sample-turd", "full-render-vonix-laser", "full-render-vonix-music", "full-render-vonix-lard"},
+    ["zungror"] = {"zungror-earth-sample-turd", "full-render-zun-laser", "full-render-zun-music", "full-render-zun-lard"},
+    ["xeno"] = {"xeno-earth-sample-turd", "full-render-xenos-laser", "full-render-xenos-music", "full-render-xenos-lard"},
+    ["schrodinger-antelope"] = {"antelope-earth-sample-turd"},
+    ["zipir"] = {"zipir1-earth-sample-turd"},
+    ["water-invertebrates-mk01"] = {"xyhiphoe-earth-sample-turd", "sea-sponge-earth-sample-turd"},
+    ["trits"] = {"trits-earth-sample-turd"},
+    ["dhilmos"] = {"dhilmos-earth-sample-turd"},
+    ["numal-mk01"] = {"numal-earth-sample-turd", "full-render-num-laser", "full-render-num-music", "full-render-num-lard"},
+    ["nexelit-mk02"] = {"thikat-earth-sample-turd", "thikat-turd", "thikat-convert-from-base"},
+    ["nexelit-mk03"] = {"work-o-dile-earth-sample-turd", "work-o-dile-turd", "work-o-dile-convert-from-base"},
+    ["domestication-mk02"] = {"ocula-earth-sample-turd"},
+    ["domestication-mk03"] = {"flyavan-earth-sample-turd", "fluidflyavan-earth-sample-turd", "flyavan-turd", "fluidflyavan-turd", "flyavan-convert-from-base", "fluidflyavan-convert-from-base", "ex-used-dingrits-laser", "ex-used-dingrits-music", "ex-used-dingrits-lard"},
+    ["domestication-mk04"] = {"nukavan-earth-sample-turd", "nukavan-turd", "nukavan-convert-from-base"},
+    ["arqad-mk02"] = {"wax-to-lube-buffed"},
+    ["organ-printing-mk03"] = {"bio-scafold-3-with-lamp", "bio-scafold-4-with-lamp"},
+    ["cottongut-science-mk04"] = {"cottongut-science-py-seeds-80-20"},
+    ["cottongut-science-mk05"] = {"cottongut-science-prod-seeds-80-20", "denatured-seismite-2-80-20"},
+    ["fertilizer-mk02"] = {"fish-hydrolysate-cooling"},
+    ["phagnot-mk03"] = {"phagnot-food-02-kicalk"},
+    ["py-science-pack-4"] = {"py-science-pack-4-turd"},
+    ["nanochondria"] = {"scrondrix-brain-slaughterhouse-ex", "scrondrix-experimental-treatment"},
 }
 
 if settings.startup["pysimple-recipe-menu"].value or technology_adjustments ~= "1" then
@@ -353,10 +394,19 @@ if settings.startup["pysimple-recipe-menu"].value or technology_adjustments ~= "
         if data.raw.technology[tech] then
             for _,name in pairs(unlocks) do
                 if data.raw.recipe[name] then
+                    local tech_present = false
                     if not data.raw.recipe[name].alternative_unlock_methods then
                         data.raw.recipe[name].alternative_unlock_methods = {}
+                    elseif #data.raw.recipe[name].alternative_unlock_methods > 0 then
+                        for _,aum in pairs(data.raw.recipe[name].alternative_unlock_methods) do
+                            if aum == tech then
+                                tech_present = true
+                            end
+                        end
                     end
-                    table.insert(data.raw.recipe[name].alternative_unlock_methods, tech)
+                    if not tech_present then -- this check currently just prevents duplicate techs from being added if the base py mods implement this feature
+                        table.insert(data.raw.recipe[name].alternative_unlock_methods, tech)
+                    end
                 end
             end
         end

@@ -16,7 +16,6 @@ local recipe_speed_multipliers = {
     ["muddy-sludge"] = 2,
     ["soil-separation-2"] = 2,
     ["sand-void-glass"] = 2,
-    ["glass-1"] = 2,
     ["glass-2"] = 2,
     ["glass-3"] = 2,
     ["graphite"] = 2,
@@ -43,7 +42,6 @@ local recipe_speed_multipliers = {
     ["stopper-2"] = 2,
     ["shaft-mk01"] = 3,
     ["refined-concrete"] = 3,
-    ["crushed-coal"] = 2,
     ["coke-coal"] = 2,
     ["warm-stone-brick-1"] = 4,
     ["warmer-stone-brick-1"] = 5,
@@ -53,6 +51,8 @@ local recipe_speed_multipliers = {
     ["extract-gas-from-coalbed-3"] = 2,
     ["extract-gas-from-coalbed-4"] = 2,
     ["ethylene-from-fruit"] = 2,
+    ["tall-oil-separation"] = 3,
+    ["pan"] = 2,
     ["plutonium-shuffle-1"] = 4,
     ["plutonium-shuffle-2"] = 4,
     ["plutonium-shuffle-3"] = 4,
@@ -128,9 +128,6 @@ local recipe_speed_multipliers = {
     ["grade-1-ti"] = 2,
     ["grade-2-ti-crush"] = 2,
     ["grade-3-ti"] = 2,
-    ["ti-rejects-recrush"] = 2,
-    ["grade-4-ti"] = 2,
-    ["ti-enriched-dust"] = 2,
     ["sb-grade-01"] = 2,
     ["sb-grade-02"] = 2,
     ["sb-grade-03"] = 2,
@@ -160,7 +157,6 @@ local recipe_speed_multipliers = {
     {names={"Moss-3", "Moss-3-chlorinated", "Moss-3-without-sludge", "Moss-3-without-sludge-for-real"}, mult=2.4},
     {names={"Moss-4", "Moss-4-chlorinated", "Moss-4-without-sludge", "Moss-4-without-sludge-for-real"}, mult=1.6},
     {names={"log1", "log2", "log3", "log3-cheap"}, mult=2},
-    ["fiber-01"] = 2,
     ["kicalk-fiber"] = 2,
     ["sap-01"] = 3,
     ["sap-mk02"] = 1.8,
@@ -338,10 +334,11 @@ local building_energy_multipliers = {
         {names={"coalbed-mk01", "coalbed-mk02", "coalbed-mk03", "coalbed-mk04"}, mult=2},
         {names={"hpf", "hpf-mk02", "hpf-mk03", "hpf-mk04"}, mult=1.5},
         {names={"washer", "washer-mk02", "washer-mk03", "washer-mk04"}, mult=1.5},
-        {names={"advanced-foundry-mk01", "advanced-foundry-mk02", "advanced-foundry-mk03", "advanced-foundry-mk04"}, mult=1.5},
+        {names={"advanced-foundry-mk01", "advanced-foundry-mk02", "advanced-foundry-mk03", "advanced-foundry-mk04"}, mult=1.5}, -- uses heat instead of electricity in hard mode
         {names={"jaw-crusher", "jaw-crusher-mk02", "jaw-crusher-mk03", "jaw-crusher-mk04"}, mult=1.5},
         {names={"automated-screener-mk01", "automated-screener-mk02", "automated-screener-mk03", "automated-screener-mk04"}, mult=1.5},
-        ["rhe"] = 3,
+        ["rhe"] = 3, -- uses heat instead of electricity in hard mode
+        {names={"neutron-absorber-mk01", "neutron-absorber-mk02", "neutron-absorber-mk03", "neutron-absorber-mk04"}, mult=4},
         {names={"slaughterhouse-mk01", "slaughterhouse-mk02", "slaughterhouse-mk03", "slaughterhouse-mk04"}, mult=3},
         {names={"plankton-farm", "plankton-farm-mk02", "plankton-farm-mk03", "plankton-farm-mk04"}, mult=2},
         ["moss-farm-mk01"] = 4,
@@ -460,7 +457,7 @@ function multiply_entity_consumption(kind, name, mult)
 end
 
 -- Increases speeds for recipes and energy consumption for buildings according to the above tables
-if settings.startup["pysimple-faster-recipes"].value then
+if settings.startup["pysimple-faster-recipes"].value then -- TODO: Consider a different implementation which would allow the base py mods to make speed/power changes without worrying about unintentional increases (due to the changes here targeting the same recipes/buildings)
     for name,info in pairs(recipe_speed_multipliers) do
         if type(info) == "number" then
             multiply_recipe_speed(name, info)

@@ -1,6 +1,6 @@
 {
 	"name": "pysimple",
-	"version": "1.1.5",
+	"version": "1.1.6",
 	"title": "Pyanodons Streamlined",
 	"author": "BetweenWalls",
 	"contact": "Discord: @between_walls",
@@ -33,5 +33,5 @@
 		"? HandyHandsRefactored",
 		"? gradient-lighting"
 	],
-	"description": "Provides settings to make Py a more polished experience. Organizes menus, updates graphics, alters names & descriptions, adjusts the tech tree, rebalances recipe speeds, and more. All changes are fully configurable via the settings."
+	"description": "Provides settings to make Py a more polished experience. Organizes menus, updates graphics, alters names & descriptions, adjusts the tech tree, rebalances recipe speeds, acts as a modpack, and more. All changes are fully configurable via the settings."
 }

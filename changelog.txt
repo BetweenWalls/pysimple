@@ -1,4 +1,34 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.6
+Date: 2026.12.11
+  Changes:
+    - The "descriptive adjustments" setting now populates multi-product recipe names programmatically based on existing locale entries
+    - Updated production graphs to be more accurate for several recipes which have matching ingredients and products, including:
+      limestone-void, moondrop-seeds, moss-mk02r, ralesia-mk02-breeder, bioreserve-super-5, numal-raising-6, steam cooling recipes
+    - Moved vatbrains, biomass, and several other items/fluids to new groups/subgroups
+    - Split biomass subgroup into several subgroups
+    - Sorted more recipes in ascending order of acquisition (plastic, rubber, fertilizer, filtration media, ores, various fluids, etc)
+    - Updated MK2+ related plant/animal recipe icons to be more consistent
+    - Differentiated item icons for ulric gene samples, abraded rennea seeds, and grod seed pods, icons for pyphoon bay related recipes,
+      and icons for animal "improvement" recipes where one recipe uses growth factor and the other does not
+    - Updated names or descriptions for: land animals stage 1, water animals stage 1, sea sponge turd recipes
+    - Fixed renames for disposal gas vent, sinkhole, and burner when using py hard mode
+    - Added Chinese translations thanks to GpxNslog
+  Balancing:
+    - Merged previous power generation related changes (accumulator/auog/biofuel powerplant adjustments) into a new setting which also
+      reduces the fuel usage for gas/oil powerplants, makes fuel oil recipes produce less, and adjusts all powerplants to no longer
+      accept efficiency modules (existing efficiency modules in the powerplants will still apply, but not those in beacons)
+    - Added a new "rebalance biomass" setting which adjusts several biomass composting recipes in a minimal way, focusing on making the
+      use of plants and fiber related items more worthwhile in some circumstances
+    - The "other balance changes" setting now also adjusts plutonium shuffling recipes to be more viable, makes the first anthraquinone
+      recipe cost less, makes the second antimony oxide recipe use less pulp, makes the second molten glass recipe use less sand, makes
+      the HCl guts recipe produce more, makes high tier coal processing recipes produce more, and makes high tier chromite sand recipes
+      produce more.
+    - Adjusted values for the "rebalance TURDs" setting: internal burner (150% -> 100% prod), fiber-dry-storage (x5 -> x2.5 speed),
+      ash-sap (60 -> 30 sap, x8 -> x4 speed), carbonefarious (2x speed for hydrocracking recipe), exoenzymes (+30% -> +20% consumption)
+    - Adjusted rebalanced recipe speed multipliers for: fiber-01 (x2 to x1), glass-1 (x2 to x1), crushed-coal (x2 to x1),
+      grade-4-ti (x2 to x1), ti-enriched-dust (x2 to x1), ti-rejects-recrush (x2 to x1), tall-oil-separation (x1 to x3), pan (x1 to x2)
+---------------------------------------------------------------------------------------------------
 Version: 1.1.5
 Date: 2026.11.13
   Changes:

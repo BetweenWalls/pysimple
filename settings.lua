@@ -54,7 +54,7 @@ data:extend ({
     },
     {
         type = "bool-setting",
-        name = "pysimple-decay",
+        name = "pysimple-power",
         setting_type = "startup",
         default_value = false,
         order = "h"
@@ -68,32 +68,40 @@ data:extend ({
     },
     {
         type = "bool-setting",
-        name = "pysimple-faster-recipes",
+        name = "pysimple-biomass",
         setting_type = "startup",
         default_value = false,
         order = "j"
     },
     {
         type = "bool-setting",
-        name = "pysimple-turds",
+        name = "pysimple-decay",
         setting_type = "startup",
         default_value = false,
         order = "k"
     },
     {
         type = "bool-setting",
-        name = "pysimple-misc",
+        name = "pysimple-faster-recipes",
         setting_type = "startup",
         default_value = false,
         order = "l"
     },
+    {
+        type = "bool-setting",
+        name = "pysimple-turds",
+        setting_type = "startup",
+        default_value = false,
+        order = "m"
+    },
+    {
+        type = "bool-setting",
+        name = "pysimple-misc",
+        setting_type = "startup",
+        default_value = false,
+        order = "n"
+    },
 })
-data:extend {{
-    type = "bool-setting",
-    name = "py-enable-decay",
-    setting_type = "startup",
-    default_value = false
-}}
 
 if data.raw["bool-setting"]["py-tank-adjust"] ~= nil then
     data.raw["bool-setting"]["py-tank-adjust"].default_value = true
